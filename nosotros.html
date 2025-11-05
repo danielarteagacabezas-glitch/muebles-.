@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Fine Wood</title>
+    <!-- Fuente Google Fonts - Staatliches para títulos y botones -->
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- ========================================
+         HEADER - Cabecera con Logo
+         ======================================== -->
+    <!-- 
+         Logo de la empresa centrado en la parte superior
+         Fondo morado característico de la marca
+    -->
+    <header class="header">
+        <img src="img/logo.jpg" alt="Logo Fine Wood" class="header__logo">
+    </header>
+
+    <!-- ========================================
+         NAVEGACIÓN - Menú Principal
+         ======================================== -->
+    <!-- 
+         Barra de navegación horizontal
+         La clase 'navegacion_enlace--activo' marca la página actual (Nosotros)
+    -->
+    <nav class="navegacion">
+        <a href="index.html" class="navegacion_enlace">Tienda</a>
+        <a href="producto.html" class="navegacion_enlace">Producto</a>
+        <a href="nosotros.html" class="navegacion_enlace navegacion_enlace--activo">Nosotros</a>
+    </nav>
+
+    <!-- ========================================
+         CONTENEDOR PRINCIPAL
+         ======================================== -->
+    <main class="contenedor">
+        
+        <!-- Título principal de la página -->
+        <h1>Sobre Nosotros</h1>
+
+        <!-- ========================================
+             SECCIÓN: NUESTRA HISTORIA
+             ======================================== -->
+        <!-- 
+             Layout de dos columnas:
+             - Izquierda: Texto descriptivo de la empresa
+             - Derecha: Imagen del taller o equipo
+             
+             Esta sección cuenta la historia de Fine Wood,
+             su misión y experiencia en carpintería
+        -->
+        <section class="seccion-sobre-nosotros">
+            <!-- Columna de texto -->
+            <div class="contenido-texto">
+                <h2>Nuestra Historia</h2>
+                <!-- Párrafo 1: Origen y misión de la empresa -->
+                <p>Fine Wood nació con la pasión de crear muebles únicos, elaborados con madera de la más alta calidad y diseños que combinan elegancia, funcionalidad y durabilidad. Nuestro objetivo es transformar cada espacio en un lugar acogedor y lleno de estilo.</p>
+                
+                <!-- Párrafo 2: Experiencia y valores artesanales -->
+                <p>Con años de experiencia en carpintería y diseño de interiores, nos hemos convertido en referentes en la fabricación de muebles artesanales. Cada pieza es creada con dedicación y amor por el oficio, pensando en las necesidades de nuestros clientes.</p>
+            </div>
+            
+            <!-- Imagen representativa del taller o trabajo artesanal -->
+            <img src="img/nosotros.jpg" alt="Taller Fine Wood" class="imagen-nosotros">
+        </section>
+
+        <!-- ========================================
+             SECCIÓN: NUESTROS VALORES
+             ======================================== -->
+        <!-- 
+             Caja destacada que muestra los valores fundamentales
+             de la empresa en formato de lista con iconos
+        -->
+        <div class="caja-valores">
+            <h3>Nuestros Valores</h3>
+            
+            <!-- Lista de valores con emojis decorativos -->
+            <ul class="lista-valores">
+                <!-- Cada valor representa un pilar de la empresa -->
+                <li>🪵 Calidad en cada detalle y acabado</li>
+                <li>🎨 Diseños únicos y personalizados</li>
+                <li>💪 Durabilidad y resistencia garantizada</li>
+                <li>🤝 Compromiso con nuestros clientes</li>
+                <li>🌳 Respeto por el medio ambiente</li>
+                <li>✨ Artesanía y tradición en cada mueble</li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             SECCIÓN: REDES SOCIALES
+             ======================================== -->
+        <!-- 
+             Muestra las redes sociales pero SIN enlaces activos
+             Los botones son decorativos mientras se crean las cuentas
+        -->
+        <section class="redes-sociales">
+            <h3>Síguenos en Redes Sociales</h3>
+            <p>Mantente al día con nuestras últimas creaciones y ofertas especiales</p>
+            
+            <!-- Contenedor flexible de iconos -->
+            <div class="iconos-redes">
+                
+                <!-- INSTAGRAM - Desactivado -->
+                <div class="icono-red instagram" style="cursor: default; opacity: 0.8;">
+                    <!-- Círculo contenedor del logo -->
+                    <div class="circulo-red">
+                        <img src="img/instagram.jpg" alt="Instagram">
+                    </div>
+                    <!-- Nombre de la red social -->
+                    <span class="nombre-red">Instagram</span>
+                </div>
+                
+                <!-- FACEBOOK - Desactivado -->
+                <div class="icono-red facebook" style="cursor: default; opacity: 0.8;">
+                    <div class="circulo-red">
+                        <img src="img/facebook.jpg" alt="Facebook">
+                    </div>
+                    <span class="nombre-red">Facebook</span>
+                </div>
+                
+                <!-- TIKTOK - Desactivado -->
+                <div class="icono-red tiktok" style="cursor: default; opacity: 0.8;">
+                    <div class="circulo-red">
+                        <img src="img/tiktok.jpg" alt="TikTok">
+                    </div>
+                    <span class="nombre-red">TikTok</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             SECCIÓN: CONTACTO POR WHATSAPP
+             ======================================== -->
+        <!-- 
+             Call to action para contactar directamente
+             El enlace abre WhatsApp con un mensaje predefinido
+        -->
+        <section class="seccion-contacto">
+            <h3>¿Tienes alguna pregunta?</h3>
+            <p>Estamos listos para atenderte. Puedes hacer tus consultas o pedidos por WhatsApp.</p>
+            
+            <!-- 
+                Botón de WhatsApp:
+                - target="_blank": Abre en nueva pestaña
+                - Número: 59171303516
+                - Mensaje predefinido incluido en la URL
+            -->
+            <a href="https://wa.me/59171303516?text=Hola,%20quisiera%20información%20sobre%20Fine%20Wood" class="boton-whatsapp" target="_blank">
+                <span class="icono-whatsapp">📱</span>
+                Escríbenos por WhatsApp
+            </a>
+        </section>
+
+    </main>
+
+    <!-- ========================================
+         BOTÓN VOLVER ARRIBA
+         ======================================== -->
+    <!-- 
+         Botón flotante que aparece al hacer scroll
+         Se posiciona fijo en la esquina inferior derecha
+         Controlado por JavaScript más abajo
+    -->
+    <div class="boton-subir" id="botonSubir">↑</div>
+
+    <!-- ========================================
+         FOOTER - Pie de Página
+         ======================================== -->
+    <!-- 
+         Pie de página con derechos reservados
+         Fondo morado de la marca
+    -->
+    <footer class="footer">
+        <p>Fine Wood - Todos los derechos reservados 2025</p>
+    </footer>
+
+    <!-- ========================================
+         JAVASCRIPT - Funcionalidades Dinámicas
+         ======================================== -->
+    <script>
+        // ==========================================
+        // FUNCIONALIDAD: BOTÓN VOLVER ARRIBA
+        // ==========================================
+        // 
+        // Este script controla la visibilidad y función
+        // del botón que permite volver al inicio de la página
+        
+        // Obtiene la referencia al botón por su ID
+        const botonSubir = document.getElementById('botonSubir');
+
+        // ──────────────────────────────────────────
+        // EVENTO: Detectar Scroll de la Página
+        // ──────────────────────────────────────────
+        // Escucha cuando el usuario hace scroll
+        // Muestra u oculta el botón según la posición
+        window.addEventListener('scroll', () => {
+            // Si el usuario ha bajado más de 300 píxeles
+            if (window.scrollY > 300) {
+                // Muestra el botón añadiendo la clase 'visible'
+                botonSubir.classList.add('visible');
+            } else {
+                // Oculta el botón si está arriba
+                botonSubir.classList.remove('visible');
+            }
+        });
+
+        // ──────────────────────────────────────────
+        // EVENTO: Clic en el Botón
+        // ──────────────────────────────────────────
+        // Al hacer clic, desplaza la página al inicio
+        botonSubir.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,                    // Posición destino: arriba (0px)
+                behavior: 'smooth'         // Desplazamiento suave animado
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración de codificación de caracteres para soportar español -->
+    <meta charset="UTF-8">
+    
+    <!-- Configuración para que la página sea responsive en dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Fine Wood - Producto</title>
+    
+    <!-- Importación de la fuente Staatliches desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet">
+    
+    <!-- Enlace a la hoja de estilos CSS externa -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- SECCIÓN DEL ENCABEZADO -->
+    <header class="header">
+        <!-- Logo de la empresa -->
+        <img src="img/logo.jpg" alt="Logo Fine Wood" class="header__logo">
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav class="navegacion">
+        <!-- Enlace a la página principal de la tienda -->
+        <a href="index.html" class="navegacion_enlace">Tienda</a>
+        
+        <!-- Enlace a la página de producto (página actual, marcada como activa) -->
+        <a href="producto.html" class="navegacion_enlace navegacion_enlace--activo">Producto</a>
+        
+        <!-- Enlace a la página de información de la empresa -->
+        <a href="nosotros.html" class="navegacion_enlace">Nosotros</a>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL DE LA PÁGINA -->
+    <main class="contenedor">
+        <h1>Producto Seleccionado</h1>
+        
+        <!-- Contenedor que divide la página en dos columnas: imagen e información -->
+        <div class="producto-container">
+            
+            <!-- COLUMNA IZQUIERDA: Imagen del producto -->
+            <div class="producto-imagen">
+                <!-- Imagen que se actualiza dinámicamente con JavaScript -->
+                <img id="imagenProducto" src="img/1.jpg" alt="Producto">
+            </div>
+            
+            <!-- COLUMNA DERECHA: Información y formulario del producto -->
+            <div class="producto-info">
+                <!-- Nombre del producto (se actualiza con JavaScript) -->
+                <h2 id="nombreProducto">Selecciona un producto</h2>
+                
+                <!-- Descripción del producto (se actualiza con JavaScript) -->
+                <p id="descripcionProducto">Elige un mueble desde la tienda para ver los detalles aquí.</p>
+                
+                <!-- FORMULARIO DE COMPRA -->
+                <form class="formulario">
+                    
+                    <!-- Selector de material para el mueble -->
+                    <select class="formulario_campo" required>
+                        <!-- Opción deshabilitada que sirve como placeholder -->
+                        <option disabled selected>-- Seleccionar Material --</option>
+                        <!-- Opciones de materiales disponibles -->
+                        <option>Madera Natural</option>
+                        <option>Madera Oscura</option>
+                        <option>Madera Clara</option>
+                        <option>Roble</option>
+                    </select>
+                    
+                    <!-- Campo para ingresar la cantidad deseada -->
+                    <!-- min="1" asegura que no se puedan ingresar cantidades negativas o cero -->
+                    <!-- value="1" establece 1 como cantidad por defecto -->
+                    <input class="formulario_campo" type="number" placeholder="Cantidad" min="1" value="1" required>
+                    
+                    <!-- Botón para enviar el formulario -->
+                    <input class="formulario_submit" type="submit" value="Agregar al Carrito">
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <p>Fine Wood - Todos los derechos reservados 2025</p>
+    </footer>
+
+    <!-- ========================================= -->
+    <!-- CÓDIGO JAVASCRIPT -->
+    <!-- ========================================= -->
+    <script>
+        // =====================================
+        // RECUPERAR PRODUCTO DEL LOCALSTORAGE
+        // =====================================
+        
+        // localStorage.getItem() obtiene el producto guardado desde la página principal
+        // JSON.parse() convierte el texto JSON en un objeto JavaScript que podemos usar
+        const producto = JSON.parse(localStorage.getItem('productoSeleccionado'));
+        
+        // Verificamos si existe un producto guardado
+        if (producto) {
+            // Actualizamos la imagen del producto con la ruta guardada
+            document.getElementById('imagenProducto').src = producto.imagen;
+            
+            // Actualizamos el nombre del producto
+            document.getElementById('nombreProducto').textContent = producto.nombre;
+            
+            // Actualizamos la descripción del producto
+            document.getElementById('descripcionProducto').textContent = producto.descripcion;
+        }
+
+        // =====================================
+        // MANEJO DEL FORMULARIO DE COMPRA
+        // =====================================
+        
+        // Agregamos un evento que se ejecuta cuando el usuario envía el formulario
+        document.querySelector('.formulario').addEventListener('submit', function(e) {
+            
+            // Previene que el formulario recargue la página (comportamiento por defecto)
+            e.preventDefault();
+            
+            // Obtenemos el material seleccionado del dropdown
+            const material = this.querySelector('select').value;
+            
+            // Obtenemos la cantidad ingresada por el usuario
+            const cantidad = this.querySelector('input[type="number"]').value;
+            
+            // VALIDACIÓN: Verificamos que el usuario haya seleccionado un material
+            if (material === '-- Seleccionar Material --') {
+                alert('Por favor selecciona un material');
+                return; // Detiene la ejecución si no hay material seleccionado
+            }
+
+            // Mostramos un mensaje de confirmación con el resumen del pedido
+            alert(`¡Producto agregado al carrito!\n\nProducto: ${producto.nombre}\nMaterial: ${material}\nCantidad: ${cantidad}`);
+            
+            // =====================================
+            // REDIRECCIÓN A WHATSAPP
+            // =====================================
+            
+            // Creamos el mensaje que se enviará por WhatsApp
+            // \n crea saltos de línea
+            // * * en WhatsApp hace que el texto aparezca en negrita
+            const mensaje = `Hola, me interesa comprar:\n\n*${producto.nombre}*\nMaterial: ${material}\nCantidad: ${cantidad}`;
+            
+            // Construimos la URL de WhatsApp Web
+            // 59171303516 es el número de teléfono (591 = código de Bolivia)
+            // encodeURIComponent() convierte el mensaje a formato URL seguro
+            const url = `https://wa.me/59171303516?text=${encodeURIComponent(mensaje)}`;
+            
+            // Abrimos WhatsApp en una nueva pestaña con el mensaje pre-escrito
+            window.open(url, '_blank');
+        });
+    </script>
+
+</body>
+</html>

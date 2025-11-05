@@ -1,0 +1,859 @@
+/* ========================================
+   VARIABLES GLOBALES - Colores y Fuentes
+   ======================================== */
+:root {
+    --primario: #9027B0;
+    --secundario: #FFCE00;
+    --blanco: #FFF;
+    --gris: #f5f5f5;
+    --negro: #333;
+    --fuentePrincipal: 'Staatliches', cursive;
+}
+
+/* ========================================
+   RESET GENERAL Y ESTILOS BASE
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px; /* Base para rem */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--gris);
+    color: var(--negro);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ========================================
+   HEADER - Cabecera con Logo
+   ======================================== */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+    background: var(--primario);
+}
+
+.header__logo {
+    height: 80px;
+    width: auto;
+    max-width: 90%;
+}
+
+/* ========================================
+   NAVEGACIÓN - Menú Principal
+   ======================================== */
+.navegacion {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    background: var(--primario);
+    padding: 1rem;
+    flex-wrap: wrap;
+}
+
+.navegacion_enlace {
+    color: var(--blanco);
+    font-size: 1.4rem;
+    font-family: var(--fuentePrincipal);
+    transition: color 0.3s, transform 0.3s;
+    padding: 0.5rem 1rem;
+}
+
+.navegacion_enlace--activo,
+.navegacion_enlace:hover {
+    color: var(--secundario);
+    transform: scale(1.05);
+}
+
+/* ========================================
+   TÍTULOS GENERALES
+   ======================================== */
+h1, h2, h3 {
+    font-family: var(--fuentePrincipal);
+    color: var(--primario);
+}
+
+h1 {
+    text-align: center;
+    margin: 2rem 0 1.5rem;
+    font-size: 2.5rem;
+    padding: 0 1rem;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+   ======================================== */
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem 3rem;
+}
+
+/* ========================================
+   GRID DE PRODUCTOS
+   ======================================== */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+/* ========================================
+   TARJETAS DE PRODUCTO
+   ======================================== */
+.card {
+    background: var(--blanco);
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(144, 39, 176, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.card-info h3 {
+    font-family: var(--fuentePrincipal);
+    color: var(--primario);
+    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+}
+
+.card-info p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: #666;
+}
+
+.boton-comprar {
+    background: var(--secundario);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-family: var(--fuentePrincipal);
+    font-size: 1.2rem;
+    color: var(--negro);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+    width: 100%;
+}
+
+.boton-comprar:hover {
+    background: var(--primario);
+    color: var(--blanco);
+    transform: scale(1.05);
+}
+
+/* ========================================
+   SISTEMA DE PRECIOS Y DESCUENTOS
+   ======================================== */
+.precio-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+}
+
+.precio {
+    font-size: 1.5rem;
+    font-family: var(--fuentePrincipal);
+    color: var(--primario);
+    font-weight: normal;
+}
+
+.precio-original {
+    font-size: 1.1rem;
+    color: #aaa;
+    text-decoration: line-through;
+    font-family: Arial, sans-serif;
+}
+
+.precio-descuento {
+    font-size: 1.6rem;
+    font-family: var(--fuentePrincipal);
+    color: #6a1b7f;
+    font-weight: normal;
+}
+
+.etiqueta-descuento {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #e74c3c;
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: normal;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+.etiqueta-nuevo {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: linear-gradient(135deg, var(--primario) 0%, #e91e63 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-family: var(--fuentePrincipal);
+    font-size: 0.85rem;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(144, 39, 176, 0.3);
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ahorro-texto {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: normal;
+    text-align: center;
+    margin-top: 0.3rem;
+}
+
+/* ========================================
+   SECCIÓN DE CONTACTO
+   ======================================== */
+.seccion-contacto {
+    background: var(--blanco);
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    margin: 3rem 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.seccion-contacto h3 {
+    margin-bottom: 1rem;
+}
+
+.seccion-contacto p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+.boton-whatsapp {
+    display: inline-block;
+    background: #25D366;
+    color: var(--blanco);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.boton-whatsapp:hover {
+    background: #1ebe57;
+    transform: scale(1.05);
+}
+
+.icono-whatsapp {
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+/* ========================================
+   BOTÓN VOLVER ARRIBA
+   ======================================== */
+.boton-subir {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primario);
+    color: var(--blanco);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    z-index: 1000;
+}
+
+.boton-subir.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.boton-subir:hover {
+    background: var(--secundario);
+    color: var(--negro);
+    transform: scale(1.1);
+}
+
+/* ========================================
+   FOOTER - Pie de Página
+   ======================================== */
+.footer {
+    background: var(--primario);
+    color: var(--blanco);
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+    font-family: var(--fuentePrincipal);
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   PÁGINA DE PRODUCTO (producto.html)
+   ======================================== */
+.producto-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+    background: var(--blanco);
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.producto-info h2 {
+    margin-bottom: 1.5rem;
+}
+
+.producto-info p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+/* ========================================
+   FORMULARIO DE CONTACTO
+   ======================================== */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.formulario_campo {
+    padding: 1rem;
+    border: 2px solid var(--gris);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: Arial, sans-serif;
+    transition: border 0.3s;
+}
+
+.formulario_campo:focus {
+    outline: none;
+    border-color: var(--primario);
+}
+
+.formulario_submit {
+    background: var(--secundario);
+    border: none;
+    padding: 1.2rem;
+    border-radius: 8px;
+    font-family: var(--fuentePrincipal);
+    font-size: 1.5rem;
+    color: var(--negro);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.formulario_submit:hover {
+    background: var(--primario);
+    color: var(--blanco);
+    transform: scale(1.02);
+}
+
+/* ========================================
+   PÁGINA NOSOTROS (nosotros.html)
+   ======================================== */
+.seccion-sobre-nosotros {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+    align-items: center;
+    background: var(--blanco);
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(144, 39, 176, 0.15);
+}
+
+.contenido-texto h2 {
+    color: var(--primario);
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+.contenido-texto p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: #555;
+    text-align: justify;
+}
+
+.imagen-nosotros {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(144, 39, 176, 0.2);
+    border: 4px solid var(--secundario);
+    transition: transform 0.3s ease;
+}
+
+.imagen-nosotros:hover {
+    transform: scale(1.02);
+}
+
+/* ========================================
+   CAJA DE VALORES
+   ======================================== */
+.caja-valores {
+    background: var(--blanco);
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+    margin: 2rem 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.caja-valores h3 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.lista-valores {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.lista-valores li {
+    font-size: 1.1rem;
+    padding: 1rem;
+    background: var(--gris);
+    border-radius: 8px;
+    border-left: 4px solid var(--primario);
+}
+
+/* ========================================
+   REDES SOCIALES
+   ======================================== */
+.redes-sociales {
+    background: var(--blanco);
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    margin: 2rem 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.redes-sociales h3 {
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    color: var(--primario);
+}
+
+.redes-sociales p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+.iconos-redes {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.icono-red {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: #fff;
+}
+
+.icono-red:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* INSTAGRAM */
+.icono-red.instagram {
+    background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7);
+    position: relative;
+    overflow: hidden;
+}
+
+.icono-red.instagram::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotar 10s linear infinite;
+}
+
+.icono-red.instagram .circulo-red {
+    background: rgba(255,255,255,0.95);
+    border: 3px solid rgba(255,255,255,0.5);
+    box-shadow: 0 5px 15px rgba(238,42,123,0.4);
+}
+
+.icono-red.instagram .nombre-red {
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+}
+
+/* FACEBOOK */
+.icono-red.facebook {
+    background: linear-gradient(135deg, #1877F2 0%, #0d5fc9 100%);
+    box-shadow: 0 5px 20px rgba(24,119,242,0.3);
+}
+
+.icono-red.facebook .circulo-red {
+    background: rgba(255,255,255,0.95);
+    border: 3px solid rgba(255,255,255,0.4);
+    box-shadow: 0 5px 15px rgba(24,119,242,0.3);
+}
+
+.icono-red.facebook .nombre-red {
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* TIKTOK */
+.icono-red.tiktok {
+    background: #000;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0,242,234,0.4), 0 0 30px rgba(254,44,85,0.4);
+}
+
+.icono-red.tiktok::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, #00f2ea 0%, #ff2c55 100%);
+    opacity: 0.1;
+    animation: pulso 2s ease-in-out infinite;
+}
+
+.icono-red.tiktok .circulo-red {
+    background: rgba(255,255,255,0.95);
+    border: 3px solid #00f2ea;
+    box-shadow: 0 0 20px rgba(0,242,234,0.5), 0 0 20px rgba(254,44,85,0.5);
+    position: relative;
+    z-index: 1;
+}
+
+.icono-red.tiktok .nombre-red {
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #00f2ea, -2px -2px 0 #ff2c55;
+    position: relative;
+    z-index: 1;
+}
+
+.circulo-red {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.circulo-red img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nombre-red {
+    font-family: var(--fuentePrincipal);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   ANIMACIONES
+   ======================================== */
+@keyframes rotar {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulso {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.3; }
+}
+
+/* ========================================
+   MEDIA QUERIES - RESPONSIVE
+   ======================================== */
+
+/* TABLETS (hasta 768px) */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    .navegacion_enlace {
+        font-size: 1.2rem;
+    }
+
+    .grid-productos {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .lista-valores {
+        grid-template-columns: 1fr;
+    }
+
+    .iconos-redes {
+        gap: 2rem;
+    }
+
+    .circulo-red {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* MÓVILES (hasta 480px) */
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    .header {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .header__logo {
+        height: 60px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin: 1.5rem 0 1rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    h3 {
+        font-size: 1.4rem;
+    }
+
+    .navegacion {
+        gap: 0.5rem;
+        padding: 0.8rem 0.5rem;
+    }
+
+    .navegacion_enlace {
+        font-size: 1.1rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .contenedor {
+        padding: 0 0.8rem 2rem;
+    }
+
+    .grid-productos {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .card-info h3 {
+        font-size: 1.4rem;
+    }
+
+    .card-info p {
+        font-size: 0.95rem;
+    }
+
+    .boton-comprar {
+        padding: 0.9rem 1.5rem;
+        font-size: 1.1rem;
+    }
+
+    .seccion-contacto,
+    .caja-valores,
+    .redes-sociales,
+    .seccion-sobre-nosotros {
+        padding: 1.5rem 1rem;
+    }
+
+    .boton-whatsapp {
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .producto-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .producto-imagen img {
+        max-height: 300px;
+    }
+
+    .formulario_submit {
+        font-size: 1.3rem;
+    }
+
+    .iconos-redes {
+        gap: 1.5rem;
+    }
+
+    .icono-red {
+        padding: 1rem;
+    }
+
+    .circulo-red {
+        width: 65px;
+        height: 65px;
+    }
+
+    .nombre-red {
+        font-size: 1.1rem;
+    }
+
+    .boton-subir {
+        width: 45px;
+        height: 45px;
+        font-size: 1.8rem;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .footer {
+        font-size: 1rem;
+        padding: 1.5rem 1rem;
+    }
+}
+
+/* DESKTOP (más de 768px) - Mejoras para pantallas grandes */
+@media (min-width: 769px) {
+    .producto-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        padding: 3rem;
+    }
+
+    .producto-imagen img {
+        height: 500px;
+    }
+
+    .seccion-sobre-nosotros {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        padding: 3rem;
+    }
+
+    .imagen-nosotros {
+        height: 400px;
+    }
+
+    .lista-valores {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .contenedor {
+        padding: 0 2rem 3rem;
+    }
+}
